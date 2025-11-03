@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,17 +11,22 @@ public class Lotto {
     private final List<LottoNumber> numbers;
 
     public Lotto(List<Integer> rawNumbers) {
-        validate(rawNumbers);
+        validateCount(rawNumbers);
+        validateDuplicate(rawNumbers);
+
         this.numbers = rawNumbers.stream()
                 .map(LottoNumber::of)
                 .sorted()
                 .collect(Collectors.toUnmodifiableList());
     }
 
-    private void validate(List<Integer> rawNumbers) {
+    private void validateCount(List<Integer> rawNumbers) {
         if (rawNumbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
+    }
+
+    private void validateDuplicate(List<Integer> rawNumbers) {
         if (new HashSet<>(rawNumbers).size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }

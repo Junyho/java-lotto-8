@@ -24,13 +24,9 @@ public class WinningLotto {
     }
 
     public int matchCount(Lotto lotto) {
-        int count = 0;
-        for (int number : lotto.toList()) {
-            if (winningLotto.toList().contains(number)) {
-                count++;
-            }
-        }
-        return count;
+        return (int) lotto.toList().stream()
+                .filter(num -> winningLotto.toList().contains(num))
+                .count();
     }
 
     public boolean hasBonus(Lotto lotto) {
